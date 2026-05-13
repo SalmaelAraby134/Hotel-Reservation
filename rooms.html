@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxeStay | Room Details</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">LuxeStay</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="categories.html">Hotels</a></li>
+    <li><a href="rooms.html" class="active">Rooms</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="reservation.html" class="btn-nav">Book Now</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <p class="hero-tagline" id="catLabel">All Rooms</p>
+    <h1 class="page-title">Room <span class="italic-gold">Details</span></h1>
+    <p>Explore our handpicked selection of premium rooms</p>
+  </div>
+  <div class="page-hero-line"></div>
+</section>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="luxury">Luxury</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+      <button class="filter-btn" data-filter="family">Family</button>
+      <button class="filter-btn" data-filter="budget">Budget</button>
+      <button class="filter-btn" data-filter="beach">Beach Resort</button>
+    </div>
+    <div class="sort-wrap">
+      <select id="sortSelect">
+        <option value="default">Sort by: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Rooms Grid -->
+<section class="rooms-section">
+  <div class="container">
+    <div class="rooms-grid" id="roomsGrid">
+      <!-- Dynamically generated -->
+    </div>
+  </div>
+</section>
+
+<!-- Room Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-image-wrap">
+      <div class="modal-room-img" id="modalImg"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-header">
+        <div>
+          <p class="modal-category" id="modalCat"></p>
+          <h2 id="modalName"></h2>
+        </div>
+        <div class="modal-price-wrap">
+          <span class="modal-price" id="modalPrice"></span>
+          <span>/night</span>
+        </div>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-features" id="modalFeatures"></div>
+      <a href="reservation.html" id="modalBookBtn" class="btn-primary full" onclick="saveRoom()">
+        <span>Reserve This Room</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">LuxeStay</span>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Hotels</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2025 LuxeStay. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const rooms = [
+  {id:1, name:"Royal Penthouse Suite", category:"luxury", price:950, desc:"An exquisite penthouse with panoramic skyline views, a private infinity pool, and dedicated butler service. Features marble bathrooms, custom Italian furnishings, and a rooftop terrace.", features:["Private Pool","Butler Service","King Bed","City View","Jacuzzi","Mini Bar"], gradient:"linear-gradient(135deg,#2c1810,#8b6914)"},
+  {id:2, name:"Imperial Grand Suite", category:"luxury", price:750, desc:"Grandeur redefined. This suite boasts soaring ceilings, hand-painted murals, and a private dining room for an intimate luxury experience.", features:["Grand Piano","Private Dining","Marble Bath","24hr Butler","Champagne","Spa Access"], gradient:"linear-gradient(135deg,#1a1a2e,#c9a84c)"},
+  {id:3, name:"Executive Corner Suite", category:"business", price:320, desc:"The ideal workspace away from the office. Featuring a dedicated work area, ultra-fast connectivity, and a complimentary breakfast tailored for the executive traveler.", features:["Dual Monitors","Fiber Internet","Smart TV","Meeting Table","Press Service","Express Laundry"], gradient:"linear-gradient(135deg,#0d1117,#2d6a9f)"},
+  {id:4, name:"Skyline Business Room", category:"business", price:210, desc:"A sophisticated room at the heart of the city, designed for maximum productivity. Every detail from the ergonomic chair to the blackout blinds is crafted for business travelers.", features:["Work Desk","High-Speed WiFi","City View","Coffee Machine","Ironing Board","Safe"], gradient:"linear-gradient(135deg,#1c2833,#1a6b9a)"},
+  {id:5, name:"Family Bungalow Suite", category:"family", price:480, desc:"A generous two-bedroom suite with a private terrace, living room, and fully equipped kitchen. The kids' corner and bunk beds make this the perfect family retreat.", features:["2 Bedrooms","Kids Corner","Full Kitchen","Private Terrace","Games Room","Pool Access"], gradient:"linear-gradient(135deg,#1a3a2a,#4a9862)"},
+  {id:6, name:"Garden Family Villa", category:"family", price:390, desc:"Set in lush tropical gardens, this villa offers privacy, space, and direct garden access. Includes a private play area and family-friendly dining setup.", features:["Garden Access","Play Area","2 Bathrooms","BBQ","Sofa Beds","Family Dining"], gradient:"linear-gradient(135deg,#2d4a22,#6aaa54)"},
+  {id:7, name:"Smart Comfort Room", category:"budget", price:89, desc:"Modern, clean, and carefully designed to maximize comfort on any budget. All essentials covered with smart use of space and natural light.", features:["Free WiFi","Flat TV","Air Con","Daily Cleaning","Safe","Breakfast Option"], gradient:"linear-gradient(135deg,#2c2c2c,#5a6474)"},
+  {id:8, name:"Standard Queen Room", category:"budget", price:65, desc:"A well-appointed room with a comfortable queen bed, blackout curtains, and all the essentials you need for a restful, affordable stay.", features:["Queen Bed","Free WiFi","En Suite","TV","Desk","Lockers"], gradient:"linear-gradient(135deg,#1e2a38,#4a5568)"},
+  {id:9, name:"Oceanfront Villa", category:"beach", price:820, desc:"Step directly onto your private beach. This spectacular villa features an outdoor terrace, open-air shower, and breathtaking ocean views from every angle.", features:["Private Beach","Ocean View","Outdoor Shower","Hammock","Kayak Rental","Sunset Bar"], gradient:"linear-gradient(135deg,#0a2744,#0e6b8a)"},
+  {id:10, name:"Coral Beach Cabana", category:"beach", price:540, desc:"Nestled steps from the surf, this airy cabana embodies the perfect beach escape — breezy interiors, coral accents, and unobstructed horizon views.", features:["Sea View","Plunge Pool","Beachfront","Surfboard Rental","Coral Garden","Water Sports"], gradient:"linear-gradient(135deg,#0e3d52,#1b8a9a)"},
+];
+
+let currentRoom = null;
+let activeFilter = 'all';
+
+function renderRooms(filter='all', sort='default') {
+  const grid = document.getElementById('roomsGrid');
+  let filtered = filter === 'all' ? [...rooms] : rooms.filter(r => r.category === filter);
+  if(sort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  if(sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+
+  grid.innerHTML = '';
+  filtered.forEach((room, i) => {
+    const card = document.createElement('div');
+    card.className = 'room-card reveal';
+    card.style.animationDelay = `${i * 0.1}s`;
+    card.innerHTML = `
+      <div class="room-img" style="background:${room.gradient}">
+        <div class="room-img-overlay">
+          <div class="room-img-center">
+            <span>${getCatIcon(room.category)}</span>
+          </div>
+        </div>
+        <div class="room-badge">${room.category}</div>
+      </div>
+      <div class="room-info">
+        <h3>${room.name}</h3>
+        <p class="room-desc">${room.desc.substring(0,100)}...</p>
+        <div class="room-features-mini">
+          ${room.features.slice(0,3).map(f=>`<span>${f}</span>`).join('')}
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="price-num">$${room.price}</span>
+            <span class="price-per">/night</span>
+          </div>
+          <button class="btn-room" onclick="openModal(${room.id})">View Details</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  initReveal();
+}
+
+function getCatIcon(cat) {
+  const icons = {luxury:'♛', business:'⊞', family:'◍', budget:'◈', beach:'◬'};
+  return icons[cat] || '◈';
+}
+
+function openModal(id) {
+  const room = rooms.find(r => r.id === id);
+  if(!room) return;
+  currentRoom = room;
+  document.getElementById('modalName').textContent = room.name;
+  document.getElementById('modalCat').textContent = room.category.toUpperCase();
+  document.getElementById('modalPrice').textContent = `$${room.price}`;
+  document.getElementById('modalDesc').textContent = room.desc;
+  document.getElementById('modalImg').style.background = room.gradient;
+  document.getElementById('modalImg').innerHTML = `<span style="font-size:4rem;color:rgba(255,255,255,0.3)">${getCatIcon(room.category)}</span>`;
+  const feats = document.getElementById('modalFeatures');
+  feats.innerHTML = room.features.map(f=>`<span class="feat-tag">${f}</span>`).join('');
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function saveRoom() {
+  if(currentRoom) localStorage.setItem('selectedRoom', JSON.stringify(currentRoom));
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderRooms(activeFilter, document.getElementById('sortSelect').value);
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', function() {
+  renderRooms(activeFilter, this.value);
+});
+
+// On load: check category from localStorage
+window.addEventListener('DOMContentLoaded', () => {
+  const cat = localStorage.getItem('selectedCategory');
+  if(cat) {
+    activeFilter = cat;
+    document.querySelector(`[data-filter="${cat}"]`)?.classList.add('active');
+    document.querySelector('[data-filter="all"]')?.classList.remove('active');
+    document.getElementById('catLabel').textContent = cat.charAt(0).toUpperCase() + cat.slice(1) + ' Rooms';
+  }
+  renderRooms(activeFilter);
+});
+</script>
+</body>
+</html>

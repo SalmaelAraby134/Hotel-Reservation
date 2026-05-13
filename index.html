@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxeStay | Premium Hotel Booking</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">L</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">LuxeStay</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="categories.html">Hotels</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="categories.html" class="btn-nav">Book Now</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-tagline reveal">Premium Hospitality Experience</p>
+    <h1 class="hero-title reveal">
+      <span>Where Luxury</span>
+      <span class="italic-gold">Meets Comfort</span>
+    </h1>
+    <p class="hero-sub reveal">Discover handpicked hotels that redefine your travel experience. From beachside villas to urban luxury, find your perfect stay.</p>
+    <div class="hero-actions reveal">
+      <a href="categories.html" class="btn-primary">
+        <span>Explore Hotels</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="stat-num" data-target="500">0</span><span>+</span><p>Hotels</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="50">0</span><span>+</span><p>Countries</p></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span><p>Satisfaction</p></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="vm-section" id="about">
+  <div class="container">
+    <div class="section-label">Our Philosophy</div>
+    <div class="vm-grid">
+      <div class="vm-card reveal-left">
+        <div class="vm-icon">◈</div>
+        <h3>Vision</h3>
+        <p>To become the world's most trusted luxury hotel booking platform — connecting discerning travelers with extraordinary stays that transform journeys into lifelong memories.</p>
+      </div>
+      <div class="vm-divider"></div>
+      <div class="vm-card reveal-right">
+        <div class="vm-icon">◇</div>
+        <h3>Mission</h3>
+        <p>We curate only the finest hotels across every category, ensuring transparency, seamless reservations, and personalized service that exceeds every expectation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Developer -->
+<section class="developer-section" id="developer">
+  <div class="container">
+    <div class="dev-inner">
+      <div class="dev-image-wrap reveal-left">
+        <div class="dev-image">
+          <div class="dev-avatar">
+            <span>A</span>
+          </div>
+          <div class="dev-badge">Full-Stack Developer</div>
+        </div>
+      </div>
+      <div class="dev-info reveal-right">
+        <div class="section-label">About the Developer</div>
+        <h2>Building the Future <br/><span class="gold">of Travel Tech</span></h2>
+        <p>This platform was designed and developed as a graduation project to demonstrate modern web development skills. Built with pure HTML, CSS, and JavaScript, it showcases how professional UI/UX can be achieved without frameworks.</p>
+        <p>The goal was to create an accessible, responsive, and visually compelling hotel booking experience that prioritizes the user journey from browsing to reservation.</p>
+        <div class="dev-skills">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI/UX Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-label center">Why LuxeStay</div>
+    <h2 class="section-title center reveal">Crafted for the <span class="gold">Modern Traveler</span></h2>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">⊕</div>
+        <h4>Curated Selection</h4>
+        <p>Every hotel is handpicked and verified for quality, comfort, and authentic luxury.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">◉</div>
+        <h4>Instant Booking</h4>
+        <p>Reserve your room in seconds with our streamlined reservation system.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⊛</div>
+        <h4>Best Price Guarantee</h4>
+        <p>We ensure the most competitive rates across all categories and destinations.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⊜</div>
+        <h4>24/7 Support</h4>
+        <p>Our concierge team is always available to assist you before and during your stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info reveal-left">
+        <div class="section-label">Get in Touch</div>
+        <h2>Contact <span class="gold">Us</span></h2>
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <div>
+              <p class="label">Email</p>
+              <p>hello@luxestay.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">☏</span>
+            <div>
+              <p class="label">Phone</p>
+              <p>+1 (800) LUXE-STAY</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">◎</span>
+            <div>
+              <p class="label">Headquarters</p>
+              <p>Dubai, United Arab Emirates</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <form onsubmit="submitForm(event)">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required/>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required/>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full">
+            <span>Send Message</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">✓ Message sent successfully!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">LuxeStay</span>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Hotels</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="footer-copy">© 2025 LuxeStay. All rights reserved. TT284 Graduation Project.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

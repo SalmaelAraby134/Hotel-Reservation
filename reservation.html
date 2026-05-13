@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxeStay | Reservation</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">LuxeStay</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="categories.html">Hotels</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="reservation.html" class="btn-nav active-nav">Book Now</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <p class="hero-tagline">Finalize Your Stay</p>
+    <h1 class="page-title">Make a <span class="italic-gold">Reservation</span></h1>
+    <p>Complete your booking in just a few steps</p>
+  </div>
+  <div class="page-hero-line"></div>
+</section>
+
+<section class="reservation-section">
+  <div class="container">
+    <div class="reservation-layout">
+
+      <!-- Form -->
+      <div class="res-form-wrap reveal-left">
+        <div class="res-steps">
+          <div class="res-step active" data-step="1"><span>1</span><p>Details</p></div>
+          <div class="res-step-line"></div>
+          <div class="res-step" data-step="2"><span>2</span><p>Dates</p></div>
+          <div class="res-step-line"></div>
+          <div class="res-step" data-step="3"><span>3</span><p>Confirm</p></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-form active" id="step1">
+          <h3>Personal Information</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName" placeholder="John"/>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName" placeholder="Smith"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+1 234 567 890"/>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <div class="counter-wrap">
+              <button type="button" class="counter-btn" onclick="changeGuests(-1)">−</button>
+              <span id="guestCount">2</span>
+              <button type="button" class="counter-btn" onclick="changeGuests(1)">+</button>
+            </div>
+          </div>
+          <button class="btn-primary full step-next" onclick="goStep(2)">
+            <span>Continue to Dates</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-form" id="step2">
+          <h3>Select Your Dates</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Check-In Date</label>
+              <input type="date" id="checkIn"/>
+            </div>
+            <div class="form-group">
+              <label>Check-Out Date</label>
+              <input type="date" id="checkOut"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea id="requests" placeholder="Early check-in, dietary requirements, etc." rows="3"></textarea>
+          </div>
+          <!-- Room Selector -->
+          <div class="form-group">
+            <label>Select Rooms</label>
+            <div class="room-selector" id="roomSelector"></div>
+          </div>
+          <div class="step-btns">
+            <button class="btn-ghost" onclick="goStep(1)">← Back</button>
+            <button class="btn-primary" onclick="goStep(3)">
+              <span>Review Booking</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-form" id="step3">
+          <h3>Confirm Your Reservation</h3>
+          <div class="confirm-summary" id="confirmSummary"></div>
+          <div class="step-btns">
+            <button class="btn-ghost" onclick="goStep(2)">← Back</button>
+            <button class="btn-primary" onclick="confirmBooking()">
+              <span>Confirm Booking</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Summary Panel -->
+      <div class="res-summary reveal-right">
+        <div class="summary-card">
+          <h4>Booking Summary</h4>
+          <div class="summary-room" id="summaryRoom">
+            <div class="summary-room-img" id="summaryImg"></div>
+            <div>
+              <p class="summary-room-name" id="summaryName">Select a room</p>
+              <p class="summary-room-cat" id="summaryCat">—</p>
+            </div>
+          </div>
+          <div class="summary-details" id="summaryDetails">
+            <div class="summary-row">
+              <span>Check-in</span>
+              <span id="sumCheckIn">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Check-out</span>
+              <span id="sumCheckOut">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Guests</span>
+              <span id="sumGuests">2</span>
+            </div>
+            <div class="summary-row">
+              <span>Nights</span>
+              <span id="sumNights">—</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <span>Room/night</span>
+              <span id="sumPerNight">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Taxes (10%)</span>
+              <span id="sumTax">—</span>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span id="sumTotal">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="summary-guarantee">
+          <span>✓</span>
+          <p>Free cancellation up to 48 hours before check-in</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal success-modal">
+    <div class="success-icon">✓</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your reservation has been successfully placed. A confirmation has been sent to your email.</p>
+    <div class="booking-ref">
+      Booking Ref: <strong id="bookingRef"></strong>
+    </div>
+    <a href="index.html" class="btn-primary" style="margin-top:2rem">
+      <span>Back to Home</span>
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="logo-icon">✦</span><span class="logo-text">LuxeStay</span></div>
+    <nav class="footer-nav">
+      <a href="index.html">Home</a>
+      <a href="categories.html">Hotels</a>
+      <a href="rooms.html">Rooms</a>
+    </nav>
+    <p class="footer-copy">© 2025 LuxeStay. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+let guests = 2;
+let selectedRooms = [];
+let savedRoom = null;
+
+const allRooms = [
+  {id:1, name:"Royal Penthouse Suite", category:"luxury", price:950, gradient:"linear-gradient(135deg,#2c1810,#8b6914)"},
+  {id:2, name:"Imperial Grand Suite", category:"luxury", price:750, gradient:"linear-gradient(135deg,#1a1a2e,#c9a84c)"},
+  {id:3, name:"Executive Corner Suite", category:"business", price:320, gradient:"linear-gradient(135deg,#0d1117,#2d6a9f)"},
+  {id:4, name:"Skyline Business Room", category:"business", price:210, gradient:"linear-gradient(135deg,#1c2833,#1a6b9a)"},
+  {id:5, name:"Family Bungalow Suite", category:"family", price:480, gradient:"linear-gradient(135deg,#1a3a2a,#4a9862)"},
+  {id:6, name:"Garden Family Villa", category:"family", price:390, gradient:"linear-gradient(135deg,#2d4a22,#6aaa54)"},
+  {id:7, name:"Smart Comfort Room", category:"budget", price:89, gradient:"linear-gradient(135deg,#2c2c2c,#5a6474)"},
+  {id:8, name:"Standard Queen Room", category:"budget", price:65, gradient:"linear-gradient(135deg,#1e2a38,#4a5568)"},
+  {id:9, name:"Oceanfront Villa", category:"beach", price:820, gradient:"linear-gradient(135deg,#0a2744,#0e6b8a)"},
+  {id:10, name:"Coral Beach Cabana", category:"beach", price:540, gradient:"linear-gradient(135deg,#0e3d52,#1b8a9a)"},
+];
+
+function changeGuests(d) {
+  guests = Math.max(1, Math.min(10, guests + d));
+  document.getElementById('guestCount').textContent = guests;
+  document.getElementById('sumGuests').textContent = guests;
+  calcTotal();
+}
+
+function goStep(n) {
+  document.querySelectorAll('.step-form').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.res-step').forEach((s,i) => {
+    s.classList.remove('active','done');
+    if(i+1 < n) s.classList.add('done');
+    if(i+1 === n) s.classList.add('active');
+  });
+  document.getElementById(`step${n}`).classList.add('active');
+  if(n === 3) buildConfirmSummary();
+}
+
+function buildRoomSelector() {
+  const wrap = document.getElementById('roomSelector');
+  wrap.innerHTML = allRooms.map(r => `
+    <div class="room-select-item ${selectedRooms.includes(r.id) ? 'selected' : ''}" onclick="toggleRoom(${r.id})">
+      <div class="rsi-dot" style="background:${r.gradient}"></div>
+      <div class="rsi-info">
+        <span class="rsi-name">${r.name}</span>
+        <span class="rsi-price">$${r.price}/night</span>
+      </div>
+      <span class="rsi-check">✓</span>
+    </div>
+  `).join('');
+}
+
+function toggleRoom(id) {
+  const idx = selectedRooms.indexOf(id);
+  if(idx === -1) selectedRooms.push(id);
+  else selectedRooms.splice(idx,1);
+  buildRoomSelector();
+  updateSummaryRoom();
+  calcTotal();
+}
+
+function updateSummaryRoom() {
+  if(selectedRooms.length > 0) {
+    const r = allRooms.find(x => x.id === selectedRooms[selectedRooms.length-1]);
+    document.getElementById('summaryName').textContent = r.name;
+    document.getElementById('summaryCat').textContent = r.category;
+    document.getElementById('summaryImg').style.background = r.gradient;
+    document.getElementById('sumPerNight').textContent = `$${getTotalPerNight()}`;
+  } else {
+    document.getElementById('summaryName').textContent = 'No room selected';
+    document.getElementById('summaryCat').textContent = '—';
+    document.getElementById('summaryImg').style.background = '#1a1a2e';
+  }
+}
+
+function getTotalPerNight() {
+  return selectedRooms.reduce((sum,id) => {
+    const r = allRooms.find(x => x.id === id);
+    return sum + (r ? r.price : 0);
+  }, 0);
+}
+
+function calcTotal() {
+  const checkIn = document.getElementById('checkIn').value;
+  const checkOut = document.getElementById('checkOut').value;
+  if(checkIn && checkOut && checkIn < checkOut) {
+    const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / 86400000);
+    const perNight = getTotalPerNight();
+    const sub = perNight * nights;
+    const tax = sub * 0.10;
+    const total = sub + tax;
+    document.getElementById('sumNights').textContent = nights;
+    document.getElementById('sumPerNight').textContent = `$${perNight}`;
+    document.getElementById('sumTax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('sumTotal').textContent = `$${total.toFixed(2)}`;
+  }
+}
+
+function buildConfirmSummary() {
+  const names = selectedRooms.map(id => allRooms.find(x=>x.id===id)?.name).join(', ') || 'None';
+  const checkIn = document.getElementById('checkIn').value;
+  const checkOut = document.getElementById('checkOut').value;
+  const nights = checkIn && checkOut ? Math.ceil((new Date(checkOut) - new Date(checkIn))/86400000) : '—';
+  const perNight = getTotalPerNight();
+  const total = perNight && nights !== '—' ? `$${(perNight * nights * 1.10).toFixed(2)}` : '—';
+
+  document.getElementById('confirmSummary').innerHTML = `
+    <div class="confirm-item"><span>Name</span><strong>${document.getElementById('firstName').value||'—'} ${document.getElementById('lastName').value||''}</strong></div>
+    <div class="confirm-item"><span>Email</span><strong>${document.getElementById('email').value||'—'}</strong></div>
+    <div class="confirm-item"><span>Rooms</span><strong>${names}</strong></div>
+    <div class="confirm-item"><span>Check-In</span><strong>${checkIn||'—'}</strong></div>
+    <div class="confirm-item"><span>Check-Out</span><strong>${checkOut||'—'}</strong></div>
+    <div class="confirm-item"><span>Nights</span><strong>${nights}</strong></div>
+    <div class="confirm-item"><span>Guests</span><strong>${guests}</strong></div>
+    <div class="confirm-item total-line"><span>Total (incl. tax)</span><strong class="gold">${total}</strong></div>
+  `;
+}
+
+function confirmBooking() {
+  const ref = 'LX' + Date.now().toString().slice(-6).toUpperCase();
+  document.getElementById('bookingRef').textContent = ref;
+  document.getElementById('successModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  // Set min dates
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkIn').min = today;
+  document.getElementById('checkOut').min = today;
+
+  // Load pre-selected room
+  const saved = localStorage.getItem('selectedRoom');
+  if(saved) {
+    savedRoom = JSON.parse(saved);
+    selectedRooms = [savedRoom.id];
+    updateSummaryRoom();
+  }
+
+  buildRoomSelector();
+
+  document.getElementById('checkIn').addEventListener('change', calcTotal);
+  document.getElementById('checkOut').addEventListener('change', calcTotal);
+});
+</script>
+</body>
+</html>
